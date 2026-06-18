@@ -1,0 +1,108 @@
+.functional-group {
+  background: #84808091;
+  width:45px ;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border-radius: 5px;
+  margin-top: 1vh;
+}
+
+.functional-button {
+  display: flex;
+  position: relative;
+  background: #dbeaff;
+  border-radius: 6px;
+  border: none;
+  margin: 2px;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.functional-button img {
+  height: 30px;
+  width: 30px;
+}
+
+.tooltip {
+  visibility: hidden;
+  width: 100px;
+  background-color: #f7f9fb;
+  color: black;
+  font-size: small;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px 0;
+  position: absolute;
+  z-index: 1;
+  left: 3vw;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.functional-button:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.active {
+  background-color: #00b7ffe4;
+}
+
+.manual-input-container {
+  margin-top: 0px;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  padding: 10px;
+  padding-top: 0px;
+  background: #84808091;
+}
+
+.manual-input div {
+  margin-bottom: 10px;
+}
+
+.manual-input-button button {
+  padding: 8px 16px;
+  border-radius: 6px;
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.manual-input-button button:active {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.manual-input-button button:hover {
+  transform: scale(1.1);
+}
+
+.cursor-coordinates {
+  position: fixed;
+  background: #dcc4c46d;
+  border: 1px solid #faf9f9;
+  padding: 5px;
+  border-radius: 5px;
+  transform: translate(10%, 380%);
+}
+
+.loading-bar{
+  position: fixed;
+  top:1;
+  left: 1;
+  bottom: 1;
+  width: 50vw;
+  height: 100vh;
+  display: flex;
+  justify-content: flex-end;
+  z-index: 1000;
+  padding-top: 3rem; 
+}
+ 

@@ -1,0 +1,76 @@
+.segmentedbutton-container {
+  background: #84808091;
+  font-size: 17px;
+  font-weight: 700;
+  padding: 15px;
+  border-radius: 20px;
+  display: flex;
+}
+
+.segmentedbutton-option {
+  padding: 2px 15px;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  text-align: center;
+}
+
+.indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 80%;
+  background-color: #dbeaff;
+  z-index: 0;
+  transition: width 0.3s ease;
+}
+
+.indicator.cumulative {
+  width: 48%;
+  margin-left: 10px;
+  margin-top: 8px;
+  border-radius: 20px;
+}
+
+.indicator.instantaneous {
+  width: 48%;
+  left: 50%;
+  margin-top: 6px;
+  border-radius: 20px;
+}
+
+.segmentedbutton-option.disabled {
+  cursor: not-allowed;   
+  opacity: 0.6;         
+}
+
+.tooltip {
+  visibility: hidden;
+  background-color: #333;
+  color:#fff;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 4px;
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 12px;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.segmentedbutton-option.disabled:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (max-width: 1024px){
+  .segmentedbutton-container {
+    font-size: 15px;
+    padding: 0.6rem;
+  }
+}

@@ -1,0 +1,57 @@
+.legend-container-box {
+  width: 150px;
+  background: rgba(234, 226, 226, 0.7);
+  padding-bottom: 8px;
+  padding-top: 8px;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  font-family: Arial, sans-serif;
+  position: absolute;
+  bottom: 5px;
+  right: 20px;
+}
+.touch-legend-container-box{
+  width: 7rem;
+  background: rgba(234, 226, 226, 0.7);
+  padding-bottom: 8px;
+  padding-top: 8px;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  font-family: Arial, sans-serif;
+  position: absolute;
+  bottom: 5px;
+  right: 1rem;
+}
+
+.legend-title {
+  font-weight: bold;
+  margin: 6px;
+}
+
+.legend-marking {
+  display: flex;
+  flex-direction: column;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  padding-left: 30px;
+  margin-bottom: 5px;
+}
+
+.legend-color-box {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+}
+
+.legend-text {
+  margin: 0;
+  padding: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: black;
+}

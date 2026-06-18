@@ -1,0 +1,77 @@
+{
+  "name": "srn-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "mrc-leaflet-area-select": "git+ssh://git@bitbucket.org:maritime-research-center/mrc-leaflet-area-select.git",
+    "@apollo/client": "^3.12.2",
+    "@aws-amplify/ui-react": "^6.9.2",
+    "@testing-library/user-event": "^13.5.0",
+    "@turf/boolean-point-in-polygon": "^7.1.0",
+    "@turf/turf": "^7.1.0",
+    "@types/leaflet": "^1.9.12",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/react-leaflet": "^3.0.0",
+    "aws-amplify": "^6.13.2",
+    "georaster": "^1.6.0",
+    "georaster-layer-for-leaflet": "^3.10.0",
+    "graphql": "^16.9.0",
+    "h3-js": "^4.1.0",
+    "install": "^0.13.0",
+    "leaflet": "^1.9.4",
+    "loglevel": "^1.9.2",
+    "next": "^15.0.3",
+    "npm": "^11.1.0",
+    "react": "^18.3.1",
+    "react-datepicker": "^8.3.0",
+    "react-dom": "^18.3.1",
+    "react-leaflet": "^4.2.1",
+    "react-scripts": "5.0.1",
+    "typescript": "^4.9.5",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "react-scripts test",
+    "test-ci": "react-scripts test --watchAll=false",
+    "eject": "react-scripts eject",
+    "docs": "typedoc --out docs src"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.4.8",
+    "@testing-library/react": "^16.0.0",
+    "@types/jest": "^29.5.12",
+    "@types/node": "^18.19.64",
+    "babel-jest": "^29.7.0",
+    "identity-obj-proxy": "^3.0.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.4",
+    "typedoc": "^0.26.6"
+  },
+  "jest": {
+    "transformIgnorePatterns": [
+      "node_modules/(?!(react-leaflet|@react-leaflet|leaflet|@jonatanheyman/leaflet-areaselect)/)"
+    ]
+  }
+}

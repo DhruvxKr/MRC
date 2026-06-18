@@ -1,0 +1,5 @@
+# This file contains path to files that should not be copied onto docker image.
+node_modules
+.git
+.env
+Dockerfile

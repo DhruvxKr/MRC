@@ -1,0 +1,97 @@
+
+.bathy-legend-container-box {
+    width: 120px;
+    background: rgba(234, 226, 226, 0.7);
+    padding-bottom: 8px;
+    border-radius: 6px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    position: fixed;
+    bottom: 6vh;
+    left: 80vw;
+    z-index: 1000;
+  }
+  .touch-bathy-legend-container-box{
+    width: 80px;
+    background: rgba(234, 226, 226, 0.7);
+    padding-bottom: 8px;
+    padding-right: 2rem;
+    border-radius: 6px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    position: absolute;
+    bottom: 3rem;
+    right: 9.5rem;
+    z-index: 1000;
+  }
+  .legend-title {
+    font-weight: bold;
+    margin-top: 0.5rem;    
+  }
+   
+  .legend-marking {
+    display: flex;
+    flex-direction: column;
+  }
+   
+  .legend-item {
+    display: flex;
+    align-items: center;
+    padding-left: 30px;
+    margin-bottom: 5px;
+  }
+   
+  .legend-color-box {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+  }
+
+.legend-gradient-container {
+    position: relative;
+    width: 50px;
+    height: 100%;
+    margin: 1rem auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .legend-gradient {
+    width: 50%;
+    height: 390px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  
+  .legend-labels {
+    position: absolute;
+    left: 42px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  
+  .legend-label {
+    position: absolute;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+  }
+  
+  .bathymetry-loader{
+    
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    
+  

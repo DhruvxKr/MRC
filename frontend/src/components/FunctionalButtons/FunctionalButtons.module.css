@@ -1,0 +1,71 @@
+.functional-button-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.functional-group {
+  background: #84808091;
+  width:45px ;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border-radius: 5px;
+  margin-top: 1vh;
+}
+
+.functional-button {
+  display: flex;
+  position: relative;
+  background: #dbeaff;
+  border-radius: 6px;
+  border: none;
+  margin: 2px;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.functional-button img {
+  height: 30px;
+  width: 30px;
+}
+
+.tooltip {
+  visibility: hidden;
+  width: 100px;
+  background-color: #f7f9fb;
+  color: black;
+  font-size: small;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px 0;
+  position: absolute;
+  z-index: 1;
+  left: 3vw;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.functional-button:hover .tooltip {
+  visibility: visible;
+  opacity: 1; 
+}
+
+.functional-group.disabled,
+.functional-button.disabled,
+.depthselect.disabled  {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.functional-button.active {
+  background-color: #007bff;
+  border: 2px solid #ffffff;
+  color: white;
+}
+.frequency{
+  position: absolute;
+  bottom: 48vh; 
+}

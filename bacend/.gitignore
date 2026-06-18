@@ -1,0 +1,6 @@
+# Local virtual environments
+venv/
+myenv/
+.env
+# Compiled Python bytecode
+*.py[cod]

@@ -1,0 +1,12 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+.react-datepicker__day--highlighted {
+  background-color: #4587cf!important;
+  color: white !important;
+}
+
+.react-datepicker__input-container input {
+  width: 11vw;
+}

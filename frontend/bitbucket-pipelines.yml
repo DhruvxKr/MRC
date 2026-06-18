@@ -1,0 +1,104 @@
+image: docker:24.0.5
+
+definitions:
+  services:
+    docker:
+      memory: 4096 # Allocate 4GB of memory to the Docker service (Docker Daemon)
+
+pipelines:
+  branches:
+    main:  # Runs only on merges to main
+      - step:
+          name: Run Unit Tests
+          image: node:22.11.0-alpine
+          caches:
+            - node
+          script:
+            # Install dependencies
+            - npm ci
+            # Run unit tests
+            - npm run test-ci
+
+      - step:
+          name: Build and Push to ECR
+          services:
+            - docker
+          size: 2x # Increases overall memory & CPU allocation for the step
+          script:
+            # Building the Docker Image with 'latest' tag
+            - DOCKER_BUILDKIT=0 docker build -t shipping-radiated-noise/frontend-srn:latest .
+
+            # Using Bitbucket's AWS ECR Push Pipe to push the image
+            - pipe: atlassian/aws-ecr-push-image:2.4.2
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                IMAGE_NAME: shipping-radiated-noise/frontend-srn
+                TAGS: latest
+
+      - step:
+          name: Deploy to Amplify (Main)
+          image: amazon/aws-cli:2.13.11
+          script:
+            - aws amplify start-job --app-id $AMPLIFY_APP_ID --branch-name "main" --job-type RELEASE
+
+  custom:
+    run-tests-and-build:  # Manually triggered pipeline to run tests and build without pushing
+      - step:
+          name: Run Unit Tests
+          image: node:22.11.0-alpine
+          caches:
+            - node
+          script:
+            # Install dependencies
+            - npm ci
+            # Run unit tests
+            - npm run test-ci
+
+      - step:
+          name: Build Docker Image
+          services:
+            - docker
+          size: 2x # Increases overall memory & CPU allocation for the step
+          script:
+            # Build the Docker Image with 'testing' tag
+            - DOCKER_BUILDKIT=0 docker build -t shipping-radiated-noise/frontend-srn:testing .
+
+    deploy-to-testing:  # Manually triggered for non-main branches
+      - step:
+          name: Run Unit Tests
+          image: node:22.11.0-alpine
+          caches:
+            - node
+          script:
+            # Install dependencies
+            - npm ci
+            # Run unit tests
+            - npm run test-ci
+      - step:
+          name: Build and Push to ECR
+          services:
+            - docker
+          size: 2x # Increases overall memory & CPU allocation for the step
+          script:
+            # Building the Docker Image with 'testing' tag
+            - DOCKER_BUILDKIT=0 docker build -t shipping-radiated-noise/frontend-srn:testing .
+
+            # Using Bitbucket's AWS ECR Push Pipe to push the image
+            - pipe: atlassian/aws-ecr-push-image:2.4.2
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                IMAGE_NAME: shipping-radiated-noise/frontend-srn
+                TAGS: testing
+
+      - step:
+          name: Sync with Bitbucket Testing Branch
+          image: alpine/git:latest
+          script:
+            - git fetch --all
+            - git checkout testing || git checkout -b testing
+            - git reset --hard origin/${BITBUCKET_BRANCH:-HEAD}
+            - git push -f origin testing

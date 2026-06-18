@@ -1,0 +1,24 @@
+image: docker:24.0.5
+definitions:
+  services:
+    docker:
+      memory: 4096  # Allocate 4GB of memory to the Docker service (Docker Daemon)
+pipelines:
+  branches:
+    main:   # Runs only on merges to main
+      - step:
+          name: Build and Push Backend to ECR
+          services:
+            - docker
+          size: 2x
+          script:
+            # Building the Docker Image with 'latest' tag
+            - DOCKER_BUILDKIT=0 docker build -t shipping-radiated-noise/backend-srn:latest .
+            # Using Bitbucket's AWS ECR Push Pipe to push the image
+            - pipe: atlassian/aws-ecr-push-image:2.5.0
+              variables:
+                AWS_ECR_ACCESS_KEY_ID: $AWS_ECR_ACCESS_KEY_ID
+                AWS_ECR_SECRET_ACCESS_KEY: $AWS_ECR_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                IMAGE_NAME: shipping-radiated-noise/backend-srn
+                TAGS: latest
