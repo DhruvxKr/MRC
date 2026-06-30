@@ -1,0 +1,88 @@
+.panel {
+  background: #f5f8fc;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  padding: 1.5rem;
+}
+
+.header {
+  margin-bottom: 1rem;
+}
+
+.header h2 {
+  color: #17324d;
+  font-size: 1.5rem;
+  margin: 0 0 0.25rem;
+}
+
+.header p {
+  color: #536579;
+  margin: 0;
+}
+
+.summaryGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  margin-bottom: 1.25rem;
+}
+
+.summaryCard {
+  background: #ffffff;
+  border: 1px solid rgba(23, 50, 77, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(23, 50, 77, 0.08);
+  padding: 1rem;
+}
+
+.summaryLabel {
+  color: #536579;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.summaryValue {
+  color: #17324d;
+  font-size: 1.25rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.graphGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.graphCard {
+  background: #ffffff;
+  border: 1px dashed rgba(23, 50, 77, 0.25);
+  border-radius: 8px;
+  min-height: 220px;
+  padding: 1rem;
+}
+
+.graphCard h3 {
+  color: #17324d;
+  font-size: 1rem;
+  margin: 0 0 0.75rem;
+}
+
+.graphPlaceholder {
+  align-items: center;
+  background: linear-gradient(
+    135deg,
+    rgba(227, 238, 250, 0.65),
+    rgba(245, 248, 252, 0.9)
+  );
+  border-radius: 6px;
+  color: #536579;
+  display: flex;
+  font-weight: 600;
+  justify-content: center;
+  min-height: 160px;
+  padding: 1rem;
+  text-align: center;
+}
