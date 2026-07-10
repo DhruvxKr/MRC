@@ -28,11 +28,10 @@ Amplify.configure(awsconfig);
  */
 const MyApp = ({ Component, pageProps }: AppProps) => {
   useTouchClass();
+
   return (
     <ApolloProvider client={client}>
-      <Authenticator>
-        <Component {...pageProps} />
-      </Authenticator>
+      <Component {...pageProps} />
     </ApolloProvider>
   );
 };
